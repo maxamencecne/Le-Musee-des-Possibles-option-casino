@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a22">
+  <meta name="description" content="Explorez les archives du Musée des Possibles, un multivers de découvertes et de souvenirs du futur.">
+  <title>Le Musée des Possibles — Archives temporelles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Passer au contenu</a>
+
+  <header class="site-header">
+    <nav class="access-bar" aria-label="Options d’accessibilité">
+      <p class="access-intro"><span class="access-mark" aria-hidden="true">◎</span> Accessible au plus grand nombre</p>
+      <div class="access-controls">
+        <button class="access-button" id="contrast-toggle" type="button" aria-pressed="false">
+          <span aria-hidden="true">◐</span> Haut contraste
+        </button>
+        <button class="access-button" id="readability-toggle" type="button" aria-pressed="false">
+          <span aria-hidden="true">Aa</span> Police adaptée / texte +
+        </button>
+        <button class="access-button" id="keyboard-toggle" type="button" aria-pressed="false" aria-describedby="keyboard-help">
+          <span aria-hidden="true">↹</span> Mode clavier
+        </button>
+        <button class="access-button" id="stabilize-memory-toggle" type="button" aria-pressed="false">
+          <span aria-hidden="true">◌</span> Stabiliser les souvenirs
+        </button>
+      </div>
+    </nav>
+    <p class="sr-only" id="keyboard-help">Utilisez Tab pour parcourir les commandes. Dans le plan, utilisez les flèches pour choisir une porte, puis Entrée ou Espace pour entrer.</p>
+
+    <div class="masthead">
+      <a class="brand" href="#contenu" aria-label="Le Musée des Possibles, accueil">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="M24 3 42 13.5v21L24 45 6 34.5v-21L24 3Z"></path>
+            <path d="M24 3v21m18-10.5L24 24 6 13.5M24 24v21m0-21 18 10.5M24 24 6 34.5"></path>
+            <circle cx="24" cy="24" r="3"></circle>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Le Musée des Possibles</span>
+          <span class="brand-caption">Archives de l’humanité · 2006—2046</span>
+        </span>
+      </a>
+      <div class="archive-status" aria-label="Connexion aux archives active">
+        <span class="status-light" aria-hidden="true"></span>
+        <span>Archives synchronisées</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="intro-section" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> INVENTAIRE DES FUTURS POSSIBLES</div>
+      <div class="intro-copy">
+        <h1 id="page-title">Les souvenirs s’effacent.<br><em>Les traces demeurent.</em></h1>
+        <p>Parcourez les salles hexagonales, examinez les vestiges et séparez les grandes réussites des faux souvenirs.</p>
+      </div>
+      <div class="intro-index" aria-hidden="true">
+        <span>COLLECTION</span>
+        <strong>∞</strong>
+        <span>DE SALLES</span>
+      </div>
+    </section>
+    <section class="mission-brief" aria-labelledby="mission-title">
+      <div class="mission-copy">
+        <span class="section-kicker">RAPPORT DE MISSION · RETOUR DE 2046</span>
+        <h2 id="mission-title">La Nuit de l’Info a 20 ans : votre mission vous attend en 2046.</h2>
+        <p>Pour cet anniversaire, vous embarquez pour un voyage en 2046. Les souvenirs des réussites de l’humanité s’effacent peu à peu. Retrouvez leurs traces et guidez les Nuitudiants d’aujourd’hui vers les possibles de demain.</p>
+      </div>
+      <div class="mission-guide">
+        <ol>
+          <li>Explore les salles</li>
+          <li>Sépare les vraies réussites des faux souvenirs</li>
+          <li>Garde tes découvertes dans le carnet</li>
+        </ol>
+        <button type="button" class="button button-primary mission-start" id="mission-start">Commencer la visite</button>
+      </div>
+    </section>
+
+    <section class="room-section" aria-labelledby="room-heading">
+      <div class="room-toolbar">
+        <div class="room-identity">
+          <span class="section-kicker">VOUS ÊTES DANS</span>
+          <h2 id="room-heading" tabindex="-1">Salle d’archives</h2>
+          <p class="room-address"><span aria-hidden="true">⌖</span> <code id="room-address">Aile-1/Salle-0x4F2A</code></p>
+        </div>
+
+        <div class="room-actions">
+          <form id="teleport-form" class="teleport-form" novalidate>
+            <label class="sr-only" for="address-input">Adresse de la salle où se téléporter</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="address-input" name="address" type="text" value="Aile-1/Salle-0x4F2A"
+              placeholder="Aile-1/Salle-0x4F2A" autocomplete="off" spellcheck="false"
+              aria-describedby="address-hint address-error">
+            <button type="submit" class="button button-quiet">Se téléporter</button>
+          </form>
+          <p class="field-hint" id="address-hint">Format : Aile-1/Salle-0x4F2A</p>
+          <p class="field-error" id="address-error" role="alert"></p>
+          <button type="button" class="button button-primary" id="random-room">
+            <span aria-hidden="true">⤨</span> Salle au hasard
+          </button>
+        </div>
+      </div>
+
+      <div class="keyboard-hint" id="keyboard-hint" hidden>
+        Dans le plan : flèches pour déplacer le focus, Entrée ou Espace pour franchir la porte.
+      </div>
+
+      <section class="conservateur-strip" aria-label="Le Conservateur et la stabilité des souvenirs">
+        <div class="memory-panel">
+          <div class="memory-heading">
+            <div>
+              <span class="section-kicker">SIGNAL MÉMORIEL</span>
+              <h3 id="memory-label">Stabilité des souvenirs du futur</h3>
+            </div>
+            <output class="memory-value" id="memory-value" for="memory-meter">100 %</output>
+          </div>
+          <progress id="memory-meter" max="100" value="100" aria-labelledby="memory-label" aria-valuetext="100 pour cent"></progress>
+          <div class="memory-footer">
+            <span id="memory-count">Aucun déplacement effectué</span>
+            <span>−8 % par salle</span>
+          </div>
+          <button type="button" class="button button-reset" id="reset-memory">Réinitialiser la mémoire</button>
+        </div>
+
+        <aside class="conservateur-panel" aria-labelledby="conservateur-title">
+          <div class="conservateur-topline">
+            <div class="conservateur-identity">
+              <span class="conservateur-avatar" aria-hidden="true">C</span>
+              <div>
+                <span class="section-kicker">INTELLIGENCE DU MUSÉE</span>
+                <h3 id="conservateur-title">Le Conservateur</h3>
+              </div>
+            </div>
+            <span class="conservateur-status"><i aria-hidden="true"></i> EN VEILLE</span>
+          </div>
+          <div class="conservateur-modes" role="group" aria-label="Mode de visite">
+            <button type="button" class="mode-button" id="guided-mode" aria-pressed="true">Visite guidée</button>
+            <button type="button" class="mode-button" id="free-mode" aria-pressed="false">Exploration libre</button>
+          </div>
+          <p class="conservateur-message memory-fragment" id="conservateur-message" aria-live="polite" aria-atomic="true"></p>
+          <div class="guide-recommendation" id="guide-recommendation">
+            <p class="recommendation-label">DIRECTION RECOMMANDÉE</p>
+            <p id="recommendation-text"></p>
+            <button type="button" class="text-link recommendation-action" id="follow-recommendation">Suivre cette direction →</button>
+          </div>
+          <p class="conservateur-clue" id="conservateur-clue" aria-live="polite" aria-atomic="true"></p>
+          <p class="game-over-message" id="game-over-message" role="status" hidden></p>
+        </aside>
+      </section>
+
+      <div class="exploration-grid">
+        <section class="map-panel" aria-labelledby="map-heading">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">CARTOGRAPHIE VIVANTE</span>
+              <h3 id="map-heading">Une salle, six possibles</h3>
+            </div>
+            <span class="map-coordinates" aria-hidden="true">Q / R · 06 PORTES</span>
+          </div>
+          <p class="map-description" id="map-instructions">Choisissez une porte pour explorer la salle voisine. Chaque adresse révèle toujours le même lieu.</p>
+
+          <div class="map-frame">
+            <div class="map-decoration map-decoration-one" aria-hidden="true"></div>
+            <div class="map-decoration map-decoration-two" aria-hidden="true"></div>
+            <svg class="room-map" id="room-map" viewBox="0 0 760 460" role="group"
+              aria-labelledby="map-svg-title map-svg-description" aria-describedby="map-instructions">
+              <title id="map-svg-title">Plan interactif de la salle hexagonale</title>
+              <desc id="map-svg-description">Six portes permettent de rejoindre les salles voisines.</desc>
+              <g class="map-grid" aria-hidden="true">
+                <path d="M0 76H760M0 153H760M0 230H760M0 307H760M0 384H760"></path>
+                <path d="M95 0V460M190 0V460M285 0V460M380 0V460M475 0V460M570 0V460M665 0V460"></path>
+              </g>
+              <g id="map-connections" aria-hidden="true"></g>
+              <g class="central-room" aria-hidden="true">
+                <polygon class="central-hex" points="330,132 430,132 486,230 430,328 330,328 274,230"></polygon>
+                <polygon class="central-inner" points="340,150 420,150 466,230 420,310 340,310 294,230"></polygon>
+                <circle class="room-core-ring" cx="380" cy="230" r="49"></circle>
+                <circle class="room-core" cx="380" cy="230" r="31"></circle>
+                <path class="core-mark" d="M380 207v46m-20-35 40 24m0-24-40 24"></path>
+                <text class="map-center-label" x="380" y="286" text-anchor="middle">SALLE ACTIVE</text>
+              </g>
+              <g id="map-doors"></g>
+            </svg>
+            <div class="map-legend" aria-hidden="true">
+              <span><i class="legend-dot"></i> Vous êtes ici</span>
+              <span><i class="legend-line"></i> Porte ouverte</span>
+            </div>
+          </div>
+          <div class="map-footer">
+            <span><span class="footer-glyph" aria-hidden="true">⌁</span> Topologie hexagonale persistante</span>
+            <span id="door-count">6 passages disponibles</span>
+          </div>
+        </section>
+
+        <section class="exhibitions-panel" aria-labelledby="exhibitions-heading">
+          <div class="panel-heading exhibition-heading">
+            <div>
+              <span class="section-kicker">FRAGMENTS DE MÉMOIRE</span>
+              <h3 id="exhibitions-heading">Ce que la salle conserve</h3>
+            </div>
+            <span class="exhibition-count" aria-label="Trois expositions">03</span>
+          </div>
+          <p class="room-theme" id="room-theme"></p>
+          <div class="exhibition-list" id="exhibitions-list" aria-live="polite" aria-relevant="additions text"></div>
+          <div class="zero-message" id="zero-message" role="status" hidden></div>
+        </section>
+      </div>
+    </section>
+    <section class="ephemeral-exhibition" aria-labelledby="ephemeral-title">
+      <div class="ephemeral-heading">
+        <div>
+          <span class="section-kicker">ARCHIVES DU JOUR</span>
+          <h2 id="ephemeral-title">Exposition éphémère du jour</h2>
+        </div>
+        <p class="ephemeral-availability">Disponible aujourd'hui seulement</p>
+      </div>
+      <p class="room-theme" id="ephemeral-theme"></p>
+      <div class="exhibition-list" id="ephemeral-exhibitions-list" aria-live="polite" aria-relevant="additions text"></div>
+    </section>
+    <section class="curiosity-roulette" aria-labelledby="casino-title">
+      <div class="casino-heading">
+        <div>
+          <span class="section-kicker">TABLE DU CONSERVATEUR</span>
+          <h2 id="casino-title">La roulette des archives</h2>
+          <p>Fais tourner la roue, découvre une fiche et vote : vraie réussite ou faux souvenir ? Une bonne réponse rapporte un jeton de curiosité ; tu ne perds jamais de jeton.</p>
+        </div>
+        <div class="casino-purse" aria-label="Jetons de curiosité gagnés">
+          <span aria-hidden="true">✦</span>
+          <span>Jetons de curiosité</span>
+          <output id="casino-token-count">0</output>
+        </div>
+      </div>
+      <div class="casino-layout">
+        <div class="roulette-panel">
+          <div class="roulette-frame">
+            <span class="roulette-pointer" aria-hidden="true">▼</span>
+            <div class="roulette-wheel" id="casino-wheel" aria-hidden="true"></div>
+            <span class="roulette-center" aria-hidden="true">N·I</span>
+          </div>
+          <ol class="roulette-odds" id="casino-odds" aria-label="Probabilités estimées par thème"></ol>
+          <button class="button button-primary casino-spin" id="casino-spin" type="button">Lancer la roulette</button>
+          <p class="casino-note">Jetons symboliques uniquement : aucun achat, aucune mise d’argent, aucun jeton retiré.</p>
+        </div>
+        <div class="casino-draw">
+          <p class="casino-status" id="casino-status" role="status" aria-live="polite" aria-atomic="true">La roue attend ton premier tirage.</p>
+          <div class="casino-card" id="casino-card"></div>
+        </div>
+      </div>
+      <p class="casino-ai-note"><strong>IA locale :</strong> un bandit de Thompson apprend de tes réponses par thème et ajuste les chances de la roulette pour te proposer davantage les sujets où tu hésites. Le calcul reste dans cette page ; rien n’est envoyé.</p>
+    </section>
+    <section class="curated-routes" aria-labelledby="routes-title">
+      <div class="routes-heading">
+        <div>
+          <span class="section-kicker">SÉLECTION DU CONSERVATEUR</span>
+          <h2 id="routes-title">Parcours guidés</h2>
+          <p>Choisissez un fil conducteur : chaque visite relie des réussites réelles à des pistes d’avenir.</p>
+        </div>
+      </div>
+      <div class="route-options" role="group" aria-label="Choisir un parcours thématique">
+        <button class="route-option" type="button" data-route-id="climat" aria-pressed="true">Climat et lieux de vie</button>
+        <button class="route-option" type="button" data-route-id="prendre-soin" aria-pressed="false">Santé et entraide</button>
+        <button class="route-option" type="button" data-route-id="lepine" aria-pressed="false">Inventions du Concours Lépine</button>
+      </div>
+      <p class="route-summary" id="route-summary" aria-live="polite" aria-atomic="true"></p>
+      <ol class="route-stops" id="route-stops" aria-label="Étapes du parcours guidé"></ol>
+    </section>
+    <section class="visit-notebook" aria-labelledby="notebook-title">
+      <div class="notebook-heading">
+        <div>
+          <span class="section-kicker">TRANSMISSION AUX NUITUDIANTS</span>
+          <h2 id="notebook-title">Mon carnet de visite</h2>
+          <p>Gardez jusqu’à cinq découvertes et ajoutez une idée à transmettre en 2046. Le carnet reste dans cette page — sans compte ni envoi à un serveur — jusqu’à ce que vous le copiiez ou le téléchargiez pour le partager.</p>
+        </div>
+        <span class="notebook-count" id="notebook-count">0 / 5</span>
+      </div>
+      <p class="notebook-empty" id="notebook-empty">Aucune découverte sélectionnée. Utilisez « Ajouter au carnet » sur une exposition.</p>
+      <ul class="notebook-list" id="notebook-list" aria-label="Découvertes gardées dans le carnet"></ul>
+      <div class="notebook-reflection">
+        <label for="notebook-message">Quel avenir aimerais-tu transmettre aux générations futures ?</label>
+        <textarea id="notebook-message" rows="3" maxlength="400" placeholder="Une idée, une promesse, un défi à relever ensemble…"></textarea>
+      </div>
+      <div class="notebook-actions">
+        <button class="button button-quiet" id="copy-notebook" type="button" disabled>Copier mon carnet</button>
+        <button class="button button-primary" id="download-notebook" type="button" disabled>Télécharger mon carnet</button>
+      </div>
+      <p class="notebook-status" id="notebook-status" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>LE MUSÉE DES POSSIBLES</span>
+    <span>Une archive vivante de 2006 à 2046</span>
+    <button class="about-open" id="about-open" type="button">À propos / Crédits</button>
+    <a href="#contenu">Retour en haut ↑</a>
+  </footer>
+
+  <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title" aria-describedby="about-description">
+    <div class="about-content">
+      <div class="about-topline">
+        <span class="section-kicker">NUIT DE L’INFO 2026</span>
+        <button class="about-close" id="about-close" type="button" aria-label="Fermer la fenêtre À propos">×</button>
+      </div>
+      <h2 id="about-title">Une bibliothèque de futurs possibles</h2>
+      <p id="about-description">Dans la nouvelle de Jorge Luis Borges, la Bibliothèque de Babel contient toutes les combinaisons de livres possibles. Ici, chaque adresse ouvre une salle hexagonale différente, peuplée de traces vraies, de futurs plausibles et de souvenirs qui n'ont jamais eu lieu.</p>
+      <p>Le visiteur explore ce multivers pour retrouver les réussites de l'humanité avant que sa mémoire du futur ne s'efface. Le Conservateur guide, mais c'est à chacun de distinguer le fait de la fiction.</p>
+      <div class="about-credit">
+        <strong>Le Musée des Possibles</strong>
+        <span>Projet imaginé pour la Nuit de l’Info 2026.</span>
+        <span>Les fiches historiques sourcées renvoient à leurs références ; les projections et uchronies sont signalées comme telles.</span>
+      </div>
+      <section class="about-section" aria-labelledby="about-status-title">
+        <h3 id="about-status-title">Comprendre les statuts</h3>
+        <dl class="about-status-legend">
+          <dt>Fait documenté</dt>
+          <dd>Événement passé étayé par une source consultable.</dd>
+          <dt>Projection plausible</dt>
+          <dd>Scénario futur crédible, mais qui n’est pas un fait établi.</dd>
+          <dt>Uchronie</dt>
+          <dd>Récit fictif d’un futur possible présenté comme s’il avait eu lieu.</dd>
+          <dt>Faux souvenir</dt>
+          <dd>Événement inventé ou erreur historique que le visiteur doit repérer.</dd>
+        </dl>
+      </section>
+      <section class="about-section" aria-labelledby="about-sources-title">
+        <h3 id="about-sources-title">Sources principales</h3>
+        <ul class="about-sources" id="about-sources"></ul>
+      </section>
+      <p class="about-privacy">Ce site ne collecte aucune donnée et n’envoie aucune donnée à un serveur.</p>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="babelEngine.js"></script>
+  <script src="conservateur.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var doorPositions = [
+        { direction: "est", x: 602, y: 230 },
+        { direction: "nord-est", x: 500, y: 104 },
+        { direction: "nord-ouest", x: 260, y: 104 },
+        { direction: "ouest", x: 158, y: 230 },
+        { direction: "sud-ouest", x: 260, y: 356 },
+        { direction: "sud-est", x: 500, y: 356 }
+      ];
+      var DEFAULT_ADDRESS = "Aile-1/Salle-0x4F2A";
+      var ORIGIN_LABELS = Object.freeze({
+        hasard: "Hasard heureux",
+        equipe: "Collectif",
+        inventeur: "Inventeur"
+      });
+      var roomAddress = DEFAULT_ADDRESS;
+      var currentRoom = null;
+      var currentEphemeral = null;
+      var conservateur = Conservateur.createSession(DEFAULT_ADDRESS);
+      var roomHeading = document.getElementById("room-heading");
+      var roomAddressLabel = document.getElementById("room-address");
+      var addressInput = document.getElementById("address-input");
+      var addressError = document.getElementById("address-error");
+      var mapDoors = document.getElementById("map-doors");
+      var mapConnections = document.getElementById("map-connections");
+      var exhibitionsList = document.getElementById("exhibitions-list");
+      var ephemeralTheme = document.getElementById("ephemeral-theme");
+      var ephemeralExhibitionsList = document.getElementById("ephemeral-exhibitions-list");
+      var zeroMessage = document.getElementById("zero-message");
+      var memoryMeter = document.getElementById("memory-meter");
+      var memoryValue = document.getElementById("memory-value");
+      var memoryCount = document.getElementById("memory-count");
+      var conservatorMessage = document.getElementById("conservateur-message");
+      var recommendationPanel = document.getElementById("guide-recommendation");
+      var recommendationText = document.getElementById("recommendation-text");
+      var followRecommendation = document.getElementById("follow-recommendation");
+      var gameOverMessage = document.getElementById("game-over-message");
+      var visitNotebook = [];
+      var notebookList = document.getElementById("notebook-list");
+      var notebookEmpty = document.getElementById("notebook-empty");
+      var notebookCount = document.getElementById("notebook-count");
+      var notebookMessage = document.getElementById("notebook-message");
+      var notebookStatus = document.getElementById("notebook-status");
+      var copyNotebookButton = document.getElementById("copy-notebook");
+      var downloadNotebookButton = document.getElementById("download-notebook");
+      var stabilizeMemoryButton = document.getElementById("stabilize-memory-toggle");
+      var routeSummary = document.getElementById("route-summary");
+      var routeStops = document.getElementById("route-stops");
+      var CASINO_CATEGORIES = ["Tech", "Médecine", "Climat", "Insolite/Lépine"];
+      var CASINO_CATEGORY_COLORS = {
+        Tech: "var(--teal)",
+        "Médecine": "var(--gold)",
+        Climat: "var(--red)",
+        "Insolite/Lépine": "var(--ink-muted)"
+      };
+      var casinoStats = Object.create(null);
+      var casinoSeenTitles = Object.create(null);
+      var casinoTokens = 0;
+      var casinoCorrectStreak = 0;
+      var casinoSpinCount = 0;
+      var casinoWheelRotation = 0;
+      var casinoWheel = document.getElementById("casino-wheel");
+      var casinoOdds = document.getElementById("casino-odds");
+      var casinoSpinButton = document.getElementById("casino-spin");
+      var casinoTokenCount = document.getElementById("casino-token-count");
+      var casinoStatus = document.getElementById("casino-status");
+      var casinoCard = document.getElementById("casino-card");
+      var activeRoute = globalThis.MUSEE_PARCOURS[0];
+
+      function svgElement(name, attributes) {
+        var element = document.createElementNS("http://www.w3.org/2000/svg", name);
+        Object.keys(attributes).forEach(function (key) {
+          element.setAttribute(key, attributes[key]);
+        });
+        return element;
+      }
+
+      function pointsForHexagon(x, y) {
+        return [
+          (x - 37) + "," + (y - 26),
+          x + "," + (y - 50),
+          (x + 37) + "," + (y - 26),
+          (x + 37) + "," + (y + 26),
+          x + "," + (y + 50),
+          (x - 37) + "," + (y + 26)
+        ].join(" ");
+      }
+
+      function renderDoors(doors) {
+        mapDoors.replaceChildren();
+        mapConnections.replaceChildren();
+
+        doors.forEach(function (door) {
+          var position = doorPositions.find(function (item) {
+            return item.direction === door.direction;
+          });
+          if (!position) {
+            throw new Error("Direction de porte inconnue : " + door.direction);
+          }
+
+          var line = svgElement("line", {
+            x1: "380",
+            y1: "230",
+            x2: String(position.x),
+            y2: String(position.y),
+            "class": "connection-line"
+          });
+          mapConnections.appendChild(line);
+
+          var group = svgElement("g", {
+            "class": "door",
+            role: "button",
+            tabindex: conservateur.getState().finished ? "-1" : "0",
+            "aria-disabled": String(conservateur.getState().finished),
+            "aria-label": "Porte " + door.direction + ", vers " + door.adresse,
+            "data-base-label": "Porte " + door.direction + ", vers " + door.adresse,
+            "aria-keyshortcuts": "ArrowUp ArrowDown ArrowLeft ArrowRight Enter Space",
+            "data-address": door.adresse,
+            "data-x": String(position.x),
+            "data-y": String(position.y)
+          });
+          var title = svgElement("title", {});
+          title.textContent = "Porte " + door.direction + " — " + door.adresse;
+          group.appendChild(title);
+          group.appendChild(svgElement("polygon", {
+            points: pointsForHexagon(position.x, position.y),
+            "class": "door-shape"
+          }));
+
+          var directionLabel = svgElement("text", {
+            x: String(position.x),
+            y: String(position.y - 5),
+            "class": "door-direction",
+            "text-anchor": "middle"
+          });
+          directionLabel.textContent = door.direction.toUpperCase();
+          group.appendChild(directionLabel);
+
+          var addressLabel = svgElement("text", {
+            x: String(position.x),
+            y: String(position.y + 13),
+            "class": "door-address",
+            "text-anchor": "middle"
+          });
+          addressLabel.textContent = door.adresse.replace("Aile-", "A").replace("/Salle-", " / S");
+          group.appendChild(addressLabel);
+          mapDoors.appendChild(group);
+        });
+      }
+
+      function setMemoryText(element, text, stability, seed) {
+        element.textContent = document.body.classList.contains("memory-stabilized")
+          ? text
+          : Conservateur.distortText(text, stability, seed);
+        element.setAttribute("aria-label", text);
+      }
+
+      function displayedYear(year, stability) {
+        return document.body.classList.contains("memory-stabilized")
+          ? String(year)
+          : Conservateur.blurYear(year, stability);
+      }
+
+      function isProjection(item) {
+        return /^(?:Futur plausible|Projection)/i.test(item.description);
+      }
+
+      function toggleNotebookItem(item) {
+        var existingIndex = visitNotebook.findIndex(function (savedItem) {
+          return savedItem.titre === item.titre;
+        });
+        if (existingIndex >= 0) {
+          visitNotebook.splice(existingIndex, 1);
+          notebookStatus.textContent = "Découverte retirée du carnet.";
+        } else if (visitNotebook.length < 5) {
+          visitNotebook.push(item);
+          notebookStatus.textContent = "Découverte ajoutée au carnet.";
+        } else {
+          notebookStatus.textContent = "Le carnet contient déjà cinq découvertes. Retirez-en une avant d’en ajouter une autre.";
+        }
+        updateNotebook();
+      }
+
+      function makeNotebookButton(item) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "notebook-toggle";
+        button.setAttribute("data-item-title", item.titre);
+        button.textContent = "Ajouter au carnet";
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", function () {
+          toggleNotebookItem(item);
+        });
+        return button;
+      }
+
+      function makeExhibitionCard(item, index, stability, idPrefix, voteCallback) {
+        var humanStory = globalThis.MUSEE_HISTOIRES_HUMAINES[item.titre];
+        if (!humanStory) {
+          throw new Error("Récit humain manquant pour l’exposition : " + item.titre);
+        }
+
+        var titleId = (idPrefix || "") + "exhibition-title-" + index;
+        var article = document.createElement("article");
+        article.className = "exhibition-card";
+        article.setAttribute("aria-labelledby", titleId);
+        article.setAttribute("data-exhibition-index", String(index));
+        article.setAttribute("data-item-title", item.titre);
+
+        var top = document.createElement("div");
+        top.className = "card-meta";
+        var category = document.createElement("span");
+        category.className = "category-tag";
+        category.textContent = item.categorie;
+        top.appendChild(category);
+        if (item.origine) {
+          if (!Object.prototype.hasOwnProperty.call(ORIGIN_LABELS, item.origine)) {
+            throw new Error("Origine inconnue pour l’exposition : " + item.titre);
+          }
+          var originTag = document.createElement("span");
+          originTag.className = "category-tag origin-tag";
+          originTag.textContent = ORIGIN_LABELS[item.origine];
+          top.appendChild(originTag);
+        }
+        var year = document.createElement("span");
+        year.className = "card-year";
+        year.textContent = displayedYear(item.annee, stability);
+        year.setAttribute("aria-label", String(item.annee));
+        top.appendChild(year);
+
+        var title = document.createElement("h4");
+        title.id = titleId;
+        setMemoryText(title, item.titre, stability, item.titre + "|title");
+        var description = document.createElement("p");
+        description.className = "card-description";
+        setMemoryText(description, item.description, stability, item.titre + "|description");
+        var humanStoryBlock = document.createElement("div");
+        humanStoryBlock.className = "human-story";
+        var humanStoryLabel = document.createElement("span");
+        humanStoryLabel.className = "human-story-label";
+        humanStoryLabel.textContent = "LA TRACE HUMAINE";
+        var humanStoryText = document.createElement("p");
+        humanStoryText.className = "human-story-text";
+        setMemoryText(humanStoryText, humanStory, stability, item.titre + "|human-story");
+        humanStoryBlock.append(humanStoryLabel, humanStoryText);
+
+        var notebookButton = makeNotebookButton(item);
+        var sourceLink = null;
+        if (item.source) {
+          sourceLink = document.createElement("a");
+          sourceLink.className = "source-link";
+          sourceLink.href = item.source;
+          sourceLink.target = "_blank";
+          sourceLink.rel = "noopener noreferrer";
+          sourceLink.textContent = "Consulter la source ↗";
+          sourceLink.setAttribute("aria-label", "Source externe pour « " + item.titre + " »");
+        }
+
+        var actions = document.createElement("div");
+        actions.className = "vote-actions";
+        var realButton = document.createElement("button");
+        realButton.type = "button";
+        realButton.className = "vote-button vote-real";
+        realButton.textContent = "Vraie réussite";
+        realButton.setAttribute("aria-label", "Voter : vraie réussite pour « " + item.titre + " »");
+        realButton.setAttribute("aria-pressed", "false");
+        var falseButton = document.createElement("button");
+        falseButton.type = "button";
+        falseButton.className = "vote-button vote-false";
+        falseButton.textContent = "Faux souvenir";
+        falseButton.setAttribute("aria-label", "Voter : faux souvenir pour « " + item.titre + " »");
+        falseButton.setAttribute("aria-pressed", "false");
+        actions.append(realButton, falseButton);
+
+        var feedback = document.createElement("p");
+        feedback.className = "vote-feedback";
+        feedback.setAttribute("aria-live", "polite");
+        feedback.setAttribute("aria-atomic", "true");
+
+        function vote(guess, selectedButton) {
+          var isCorrect = guess === item.estReelle;
+          realButton.disabled = true;
+          falseButton.disabled = true;
+          selectedButton.setAttribute("aria-pressed", "true");
+          if (isProjection(item)) {
+            article.classList.add("is-projection");
+            feedback.classList.add("feedback-projection");
+            feedback.textContent = "Ceci est une projection plausible : un scénario crédible pour 2046, pas encore un fait établi.";
+            return;
+          }
+          article.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+          feedback.classList.add(isCorrect ? "feedback-correct" : "feedback-incorrect");
+          feedback.textContent = isCorrect
+            ? "Bien vu — " + (item.estReelle ? "cette réussite est réelle." : "c’était bien un faux souvenir.")
+            : "Le souvenir vous a trompé — " + (item.estReelle ? "cette réussite est bien réelle." : "c’est un faux souvenir.");
+          if (typeof voteCallback === "function") {
+            voteCallback(isCorrect, item);
+          }
+        }
+
+        realButton.addEventListener("click", function () {
+          vote(true, realButton);
+        });
+        falseButton.addEventListener("click", function () {
+          vote(false, falseButton);
+        });
+
+        article.append(top, title, description, humanStoryBlock, notebookButton);
+        if (sourceLink) {
+          article.appendChild(sourceLink);
+        }
+        article.append(actions, feedback);
+        return article;
+      }
+
+      function renderExhibitions(room, stability) {
+        exhibitionsList.replaceChildren();
+        room.expositions.forEach(function (item, index) {
+          exhibitionsList.appendChild(makeExhibitionCard(item, index, stability));
+        });
+        updateNotebook();
+      }
+
+      function renderEphemeralExhibition(exhibition) {
+        currentEphemeral = exhibition;
+        var stability = conservateur.getState().stability;
+        setMemoryText(
+          ephemeralTheme,
+          exhibition.theme,
+          stability,
+          exhibition.date + "|ephemeral-theme"
+        );
+        ephemeralExhibitionsList.replaceChildren();
+        exhibition.expositions.forEach(function (item, index) {
+          ephemeralExhibitionsList.appendChild(makeExhibitionCard(item, index, stability, "ephemeral-"));
+        });
+        updateNotebook();
+      }
+
+      function getCasinoStats(category) {
+        if (!Object.prototype.hasOwnProperty.call(casinoStats, category)) {
+          casinoStats[category] = { correct: 0, errors: 0 };
+        }
+        return casinoStats[category];
+      }
+
+      function sampleStandardNormal() {
+        var first = 1 - Math.random();
+        var second = 1 - Math.random();
+        return Math.sqrt(-2 * Math.log(first)) * Math.cos(2 * Math.PI * second);
+      }
+
+      function sampleGamma(shape) {
+        var d = shape - 1 / 3;
+        var c = 1 / Math.sqrt(9 * d);
+        while (true) {
+          var normal = sampleStandardNormal();
+          var base = 1 + c * normal;
+          if (base <= 0) {
+            continue;
+          }
+          var cube = base * base * base;
+          var random = Math.random();
+          if (random < 1 - 0.0331 * normal * normal * normal * normal
+            || Math.log(random) < 0.5 * normal * normal + d * (1 - cube + Math.log(cube))) {
+            return d * cube;
+          }
+        }
+      }
+
+      function sampleBeta(alpha, beta) {
+        var first = sampleGamma(alpha);
+        var second = sampleGamma(beta);
+        return first / (first + second);
+      }
+
+      function getCasinoItems() {
+        var eligible = globalThis.MUSEE_DATA.filter(function (item) {
+          return !isProjection(item);
+        });
+        var unseen = eligible.filter(function (item) {
+          return !Object.prototype.hasOwnProperty.call(casinoSeenTitles, item.titre);
+        });
+        if (unseen.length > 0) {
+          return unseen;
+        }
+        casinoSeenTitles = Object.create(null);
+        return eligible;
+      }
+
+      function getCasinoCategories(items) {
+        return CASINO_CATEGORIES.filter(function (category) {
+          return items.some(function (item) {
+            return item.categorie === category;
+          });
+        });
+      }
+
+      function estimateCasinoOdds(categories) {
+        var simulations = 240;
+        var wins = Object.create(null);
+        categories.forEach(function (category) {
+          wins[category] = 0;
+        });
+        for (var simulation = 0; simulation < simulations; simulation += 1) {
+          var bestCategory = categories[0];
+          var bestSample = -1;
+          categories.forEach(function (category) {
+            var stats = getCasinoStats(category);
+            var sample = sampleBeta(1 + stats.errors, 1 + stats.correct);
+            if (sample > bestSample) {
+              bestSample = sample;
+              bestCategory = category;
+            }
+          });
+          wins[bestCategory] += 1;
+        }
+        return categories.map(function (category) {
+          return {
+            category: category,
+            probability: wins[category] / simulations
+          };
+        });
+      }
+
+      function renderCasinoOdds(weights) {
+        var angle = 0;
+        var segments = [];
+        var remainingPercent = 100;
+        casinoOdds.replaceChildren();
+        weights.forEach(function (entry, index) {
+          var endAngle = angle + entry.probability * 360;
+          segments.push(CASINO_CATEGORY_COLORS[entry.category] + " " + angle + "deg " + endAngle + "deg");
+          angle = endAngle;
+
+          var listItem = document.createElement("li");
+          listItem.className = "roulette-odds-item";
+          var swatch = document.createElement("span");
+          swatch.className = "roulette-swatch";
+          swatch.style.backgroundColor = CASINO_CATEGORY_COLORS[entry.category];
+          swatch.setAttribute("aria-hidden", "true");
+          var label = document.createElement("span");
+          label.textContent = entry.category;
+          var percentage = document.createElement("output");
+          percentage.className = "roulette-percentage";
+          var rounded = index === weights.length - 1
+            ? remainingPercent
+            : Math.min(remainingPercent, Math.round(entry.probability * 100));
+          remainingPercent -= rounded;
+          percentage.textContent = rounded + " %";
+          listItem.append(swatch, label, percentage);
+          casinoOdds.appendChild(listItem);
+        });
+        casinoWheel.style.backgroundImage = "conic-gradient(" + segments.join(", ") + ")";
+      }
+
+      function chooseCasinoCategory(weights) {
+        var draw = Math.random();
+        var cumulative = 0;
+        for (var index = 0; index < weights.length; index += 1) {
+          cumulative += weights[index].probability;
+          if (draw <= cumulative || index === weights.length - 1) {
+            return weights[index];
+          }
+        }
+        return weights[weights.length - 1];
+      }
+
+      function recordCasinoVote(isCorrect, item) {
+        var stats = getCasinoStats(item.categorie);
+        if (isCorrect) {
+          stats.correct += 1;
+          casinoTokens += 1;
+          casinoCorrectStreak += 1;
+          if (casinoCorrectStreak === 3) {
+            casinoTokens += 2;
+            casinoCorrectStreak = 0;
+            casinoStatus.textContent = "Jackpot de mémoire : trois bonnes réponses d’affilée ! Deux jetons bonus, sans mise ni argent réel.";
+          } else {
+            casinoStatus.textContent = "Bonne réponse : un jeton de curiosité gagné. La roulette apprend de ton vote.";
+          }
+        } else {
+          stats.errors += 1;
+          casinoCorrectStreak = 0;
+          casinoStatus.textContent = "Pas de jeton cette fois, mais tu n’en perds aucun. La roulette ajustera ses chances pour ce thème.";
+        }
+        casinoTokenCount.textContent = String(casinoTokens);
+        renderCasinoOdds(estimateCasinoOdds(getCasinoCategories(getCasinoItems())));
+      }
+
+      function spinCasino() {
+        var items = getCasinoItems();
+        if (items.length === 0) {
+          casinoStatus.textContent = "Aucune fiche à tirer pour le moment.";
+          return;
+        }
+
+        var categories = getCasinoCategories(items);
+        var weights = estimateCasinoOdds(categories);
+        renderCasinoOdds(weights);
+        var selected = chooseCasinoCategory(weights);
+        var categoryItems = items.filter(function (item) {
+          return item.categorie === selected.category;
+        });
+        if (categoryItems.length === 0) {
+          throw new Error("Aucune fiche disponible pour la catégorie « " + selected.category + " ».");
+        }
+        var item = categoryItems[Math.floor(Math.random() * categoryItems.length)];
+        casinoSeenTitles[item.titre] = true;
+        casinoSpinCount += 1;
+
+        var stats = getCasinoStats(selected.category);
+        var attempts = stats.correct + stats.errors;
+        var explanation = attempts === 0
+          ? "Ce thème est encore à découvrir par la roulette."
+          : "Tes réponses précédentes dans ce thème : " + stats.errors + " erreur(s) sur " + attempts + " vote(s).";
+        var percentage = Math.round(selected.probability * 100);
+        casinoStatus.textContent = "La roulette s’arrête sur " + selected.category + " (environ " + percentage
+          + " % de chance estimée). " + explanation + " Classe cette fiche, sans enjeu financier.";
+        casinoCard.replaceChildren(makeExhibitionCard(
+          item,
+          0,
+          100,
+          "casino-" + casinoSpinCount + "-",
+          function (isCorrect, votedItem) {
+            recordCasinoVote(isCorrect, votedItem);
+          }
+        ));
+
+        var selectedStart = 0;
+        weights.some(function (entry) {
+          if (entry.category === selected.category) {
+            var center = selectedStart + entry.probability * 180;
+            casinoWheelRotation += 360 * (4 + Math.floor(Math.random() * 3)) + (360 - center);
+            return true;
+          }
+          selectedStart += entry.probability * 360;
+          return false;
+        });
+        casinoWheel.style.transform = "rotate(" + casinoWheelRotation + "deg)";
+      }
+
+      function updateNotebook() {
+        notebookList.replaceChildren();
+        visitNotebook.forEach(function (item) {
+          var entry = document.createElement("li");
+          var title = document.createElement("span");
+          title.textContent = item.titre + " · " + item.annee;
+          var removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "notebook-remove";
+          removeButton.textContent = "Retirer";
+          removeButton.setAttribute("aria-label", "Retirer « " + item.titre + " » du carnet");
+          removeButton.addEventListener("click", function () {
+            visitNotebook = visitNotebook.filter(function (savedItem) {
+              return savedItem.titre !== item.titre;
+            });
+            notebookStatus.textContent = "Découverte retirée du carnet.";
+            updateNotebook();
+          });
+          entry.append(title, removeButton);
+          notebookList.appendChild(entry);
+        });
+
+        notebookCount.textContent = visitNotebook.length + " / 5";
+        notebookEmpty.hidden = visitNotebook.length > 0;
+        copyNotebookButton.disabled = visitNotebook.length === 0;
+        downloadNotebookButton.disabled = visitNotebook.length === 0;
+        document.querySelectorAll(".notebook-toggle").forEach(function (button) {
+          var title = button.getAttribute("data-item-title");
+          var item = globalThis.MUSEE_DATA.find(function (entry) {
+            return entry.titre === title;
+          });
+          if (!item) {
+            throw new Error("Fiche absente pour l’élément du carnet : " + title);
+          }
+          var selected = visitNotebook.some(function (savedItem) {
+            return savedItem.titre === item.titre;
+          });
+          button.textContent = selected ? "Retirer du carnet" : "Ajouter au carnet";
+          button.setAttribute("aria-pressed", String(selected));
+          button.setAttribute(
+            "aria-label",
+            (selected ? "Retirer " : "Ajouter ") + "« " + item.titre + " » " + (selected ? "du" : "au") + " carnet de visite"
+          );
+          button.disabled = !selected && visitNotebook.length >= 5;
+        });
+      }
+
+      function notebookContents() {
+        var lines = ["Mon carnet de visite — Le Musée des Possibles", ""];
+        if (activeRoute) {
+          lines.push("Parcours guidé : " + activeRoute.titre, activeRoute.resume, "");
+        }
+        if (notebookMessage.value.trim()) {
+          lines.push("L’avenir que je souhaite transmettre :", notebookMessage.value.trim(), "");
+        }
+        lines.push("Découvertes gardées :");
+        visitNotebook.forEach(function (item) {
+          lines.push(
+            "",
+            item.annee + " · " + item.titre + " (" + item.categorie + ")",
+            item.description,
+            "Trace humaine : " + globalThis.MUSEE_HISTOIRES_HUMAINES[item.titre]
+          );
+        });
+        return lines.join("\n");
+      }
+
+      function refreshCards(container, expositions, stability) {
+        container.querySelectorAll(".exhibition-card").forEach(function (card) {
+          var index = Number(card.getAttribute("data-exhibition-index"));
+          var item = expositions[index];
+          setMemoryText(card.querySelector("h4"), item.titre, stability, item.titre + "|title");
+          setMemoryText(card.querySelector(".card-description"), item.description, stability, item.titre + "|description");
+          setMemoryText(
+            card.querySelector(".human-story-text"),
+            globalThis.MUSEE_HISTOIRES_HUMAINES[item.titre],
+            stability,
+            item.titre + "|human-story"
+          );
+          var year = card.querySelector(".card-year");
+          year.textContent = displayedYear(item.annee, stability);
+        });
+      }
+
+      function refreshMemoryPresentation() {
+        if (!currentRoom) {
+          return;
+        }
+        var stability = conservateur.getState().stability;
+        setMemoryText(
+          document.getElementById("room-theme"),
+          currentRoom.theme,
+          stability,
+          currentRoom.adresse + "|theme"
+        );
+        refreshCards(exhibitionsList, currentRoom.expositions, stability);
+        if (currentEphemeral) {
+          setMemoryText(
+            ephemeralTheme,
+            currentEphemeral.theme,
+            stability,
+            currentEphemeral.date + "|ephemeral-theme"
+          );
+          refreshCards(ephemeralExhibitionsList, currentEphemeral.expositions, stability);
+        }
+        renderConservateur(currentRoom);
+      }
+
+      function renderCuratedRoute(route) {
+        activeRoute = route;
+        routeSummary.textContent = route.resume + " " + route.etapes.length + " étapes.";
+        routeStops.replaceChildren();
+        document.querySelectorAll(".route-option").forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-route-id") === route.id));
+        });
+
+        route.etapes.forEach(function (title) {
+          var item = globalThis.MUSEE_DATA.find(function (entry) {
+            return entry.titre === title;
+          });
+          if (!item) {
+            throw new Error("Étape inconnue dans le parcours « " + route.titre + " » : " + title);
+          }
+          var humanStory = globalThis.MUSEE_HISTOIRES_HUMAINES[item.titre];
+          if (!humanStory) {
+            throw new Error("Récit humain manquant pour l’étape : " + item.titre);
+          }
+
+          var stop = document.createElement("li");
+          stop.className = "route-stop";
+          var top = document.createElement("div");
+          top.className = "route-stop-meta";
+          var category = document.createElement("span");
+          category.textContent = item.categorie;
+          var year = document.createElement("span");
+          year.textContent = String(item.annee);
+          var currentYear = new Date().getFullYear();
+          var status = document.createElement("span");
+          status.className = "route-stop-status";
+          var projection = isProjection(item);
+          status.textContent = item.annee > currentYear
+            ? item.estReelle || projection ? "Projection plausible" : "Uchronie"
+            : item.estReelle ? "Fait documenté" : "Faux souvenir";
+          top.append(category, year, status);
+
+          var heading = document.createElement("h3");
+          heading.textContent = item.titre;
+          var description = document.createElement("p");
+          description.className = "route-stop-description";
+          description.textContent = item.description;
+          var story = document.createElement("p");
+          story.className = "route-stop-story";
+          story.textContent = humanStory;
+          var saveButton = makeNotebookButton(item);
+          saveButton.setAttribute("aria-label", "Ajouter « " + item.titre + " » à mon carnet de visite");
+          stop.append(top, heading, description, story);
+          if (item.source) {
+            var sourceLink = document.createElement("a");
+            sourceLink.className = "source-link";
+            sourceLink.href = item.source;
+            sourceLink.target = "_blank";
+            sourceLink.rel = "noopener noreferrer";
+            sourceLink.textContent = "Consulter la source ↗";
+            sourceLink.setAttribute("aria-label", "Source externe pour « " + item.titre + " »");
+            stop.appendChild(sourceLink);
+          }
+          stop.appendChild(saveButton);
+          routeStops.appendChild(stop);
+        });
+        updateNotebook();
+      }
+
+      function showRoom(address, moveFocus) {
+        var room = BabelEngine.generateRoom(address);
+        var transition = conservateur.enterRoom(room.adresse);
+        if (!transition.allowed) {
+          renderConservateur(currentRoom);
+          return false;
+        }
+
+        roomAddress = room.adresse;
+        currentRoom = room;
+        var state = transition.state;
+        roomAddressLabel.textContent = room.adresse;
+        addressInput.value = room.adresse;
+        setMemoryText(document.getElementById("room-theme"), room.theme, state.stability, room.adresse + "|theme");
+        roomHeading.textContent = room.salleZero ? "La Salle Zéro" : "Salle d’archives";
+        document.body.classList.toggle("zero-room-active", room.salleZero);
+        zeroMessage.hidden = !room.salleZero || !state.won;
+        zeroMessage.textContent = state.won ? room.messageVictoire : "";
+        renderDoors(room.portes);
+        renderExhibitions(room, state.stability);
+        refreshMemoryPresentation();
+        document.getElementById("door-count").textContent = room.portes.length + " passages disponibles";
+        addressError.textContent = "";
+        addressInput.removeAttribute("aria-invalid");
+        if (moveFocus) {
+          roomHeading.focus();
+        }
+        return true;
+      }
+
+      function renderConservateur(room) {
+        var state = conservateur.getState();
+        var level = Conservateur.frayLevel(state.stability);
+        memoryMeter.value = state.stability;
+        memoryMeter.setAttribute("aria-valuetext", state.stability + " pour cent");
+        memoryValue.textContent = state.stability + " %";
+        memoryCount.textContent = state.transitions === 0
+          ? "Aucun déplacement effectué"
+          : state.transitions + (state.transitions === 1 ? " salle parcourue" : " salles parcourues");
+
+        document.body.classList.remove("memory-fray-1", "memory-fray-2", "memory-fray-3", "memory-fray-4");
+        if (level > 0) {
+          document.body.classList.add("memory-fray-" + level);
+        }
+
+        var message;
+        if (state.won) {
+          message = "Vous avez retrouvé la Salle Zéro. Les grandes réussites de l'humanité sont préservées.";
+        } else if (state.lost) {
+          message = "La mémoire s'est éteinte. Je ne peux plus ouvrir de salle ; réinitialisez pour recommencer.";
+        } else {
+          message = conservateur.comment(room);
+        }
+        setMemoryText(conservatorMessage, message, state.stability, room.adresse + "|conservateur");
+        document.getElementById("conservateur-clue").textContent = conservateur.clue();
+
+        document.getElementById("guided-mode").setAttribute("aria-pressed", String(state.mode === "guided"));
+        document.getElementById("free-mode").setAttribute("aria-pressed", String(state.mode === "free"));
+        var recommendation = conservateur.recommendation(room);
+        var isGuided = state.mode === "guided" && !state.finished && recommendation;
+        recommendationPanel.hidden = state.finished;
+        if (state.mode === "guided" && recommendation) {
+          recommendationText.textContent = "Le Conservateur recommande la porte " + recommendation.direction + ".";
+          followRecommendation.hidden = !isGuided;
+          followRecommendation.textContent = "Franchir la porte " + recommendation.direction + " →";
+          followRecommendation.setAttribute("data-address", recommendation.adresse);
+        } else {
+          recommendationText.textContent = "Aucune direction imposée : les six passages sont à votre disposition.";
+          followRecommendation.hidden = true;
+          followRecommendation.removeAttribute("data-address");
+        }
+        mapDoors.querySelectorAll(".door").forEach(function (door) {
+          var isRecommended = Boolean(isGuided && door.getAttribute("data-address") === recommendation.adresse);
+          door.classList.toggle("recommended-door", isRecommended);
+          door.setAttribute("aria-disabled", String(state.finished));
+          door.setAttribute("tabindex", state.finished ? "-1" : "0");
+          door.setAttribute(
+            "aria-label",
+            door.getAttribute("data-base-label") + (isRecommended ? ", direction recommandée" : "")
+          );
+        });
+
+        gameOverMessage.hidden = !state.finished;
+        gameOverMessage.textContent = state.won
+          ? "Visite accomplie : la collection est sauvée."
+          : state.lost
+            ? "Mémoire effacée : vous n'avez pas atteint la Salle Zéro à temps."
+            : "";
+        addressInput.disabled = state.finished;
+        document.querySelector("#teleport-form button[type='submit']").disabled = state.finished;
+        document.getElementById("random-room").disabled = state.finished;
+      }
+
+      document.getElementById("teleport-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        try {
+          showRoom(addressInput.value.trim(), true);
+        } catch (error) {
+          addressError.textContent = error.message;
+          addressInput.setAttribute("aria-invalid", "true");
+          addressInput.focus();
+        }
+      });
+
+      document.getElementById("random-room").addEventListener("click", function () {
+        var values = new Uint16Array(2);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(values);
+        } else {
+          values[0] = Math.floor(Math.random() * 65536);
+          values[1] = Math.floor(Math.random() * 65536);
+        }
+        var wing = (values[0] % 8) + 1;
+        var code = values[1].toString(16).toUpperCase().padStart(4, "0");
+        showRoom("Aile-" + wing + "/Salle-0x" + code, true);
+      });
+
+      document.querySelectorAll(".route-option").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var route = globalThis.MUSEE_PARCOURS.find(function (candidate) {
+            return candidate.id === button.getAttribute("data-route-id");
+          });
+          if (!route) {
+            throw new Error("Parcours thématique inconnu : " + button.getAttribute("data-route-id"));
+          }
+          renderCuratedRoute(route);
+        });
+      });
+
+      followRecommendation.addEventListener("click", function () {
+        var address = followRecommendation.getAttribute("data-address");
+        if (address) {
+          showRoom(address, true);
+        }
+      });
+
+      mapDoors.addEventListener("click", function (event) {
+        if (conservateur.getState().finished) {
+          return;
+        }
+        var door = event.target.closest(".door");
+        if (door) {
+          showRoom(door.getAttribute("data-address"), true);
+        }
+      });
+
+      mapDoors.addEventListener("keydown", function (event) {
+        if (conservateur.getState().finished) {
+          return;
+        }
+        var current = event.target.closest(".door");
+        if (!current) {
+          return;
+        }
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          showRoom(current.getAttribute("data-address"), true);
+          return;
+        }
+
+        var vectors = {
+          ArrowUp: { x: 0, y: -1 },
+          ArrowDown: { x: 0, y: 1 },
+          ArrowLeft: { x: -1, y: 0 },
+          ArrowRight: { x: 1, y: 0 }
+        };
+        var vector = vectors[event.key];
+        if (!vector) {
+          return;
+        }
+        event.preventDefault();
+
+        var currentX = Number(current.getAttribute("data-x"));
+        var currentY = Number(current.getAttribute("data-y"));
+        var candidates = Array.from(mapDoors.querySelectorAll(".door"))
+          .filter(function (door) {
+            return door !== current;
+          })
+          .map(function (door) {
+            var dx = Number(door.getAttribute("data-x")) - currentX;
+            var dy = Number(door.getAttribute("data-y")) - currentY;
+            var forward = dx * vector.x + dy * vector.y;
+            var lateral = Math.abs(dx * vector.y - dy * vector.x);
+            return { door: door, forward: forward, lateral: lateral };
+          });
+
+        var directionalCandidates = candidates
+          .filter(function (candidate) {
+            return candidate.forward > 0;
+          })
+          .sort(function (a, b) {
+            return (b.forward - b.lateral * 1.5) - (a.forward - a.lateral * 1.5);
+          });
+        if (directionalCandidates.length) {
+          directionalCandidates[0].door.focus();
+        } else if (candidates.length) {
+          candidates.sort(function (a, b) {
+            return a.forward - b.forward || a.lateral - b.lateral;
+          });
+          candidates[0].door.focus();
+        }
+      });
+
+      function setupToggle(buttonId, className, extraAction) {
+        var button = document.getElementById(buttonId);
+        button.addEventListener("click", function () {
+          var enabled = !document.body.classList.contains(className);
+          document.body.classList.toggle(className, enabled);
+          button.setAttribute("aria-pressed", String(enabled));
+          if (extraAction) {
+            extraAction(enabled);
+          }
+        });
+      }
+
+      setupToggle("contrast-toggle", "high-contrast-mode");
+      setupToggle("readability-toggle", "readability-mode");
+      setupToggle("keyboard-toggle", "keyboard-mode", function (enabled) {
+        document.getElementById("keyboard-hint").hidden = !enabled;
+      });
+      casinoSpinButton.addEventListener("click", spinCasino);
+
+      document.getElementById("mission-start").addEventListener("click", function () {
+        roomHeading.scrollIntoView();
+        roomHeading.focus();
+      });
+
+      stabilizeMemoryButton.addEventListener("click", function () {
+        var stabilized = !document.body.classList.contains("memory-stabilized");
+        document.body.classList.toggle("memory-stabilized", stabilized);
+        stabilizeMemoryButton.setAttribute("aria-pressed", String(stabilized));
+        refreshMemoryPresentation();
+      });
+
+      copyNotebookButton.addEventListener("click", function () {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+          notebookStatus.textContent = "La copie n’est pas disponible dans ce navigateur. Téléchargez le carnet pour le partager.";
+          return;
+        }
+        navigator.clipboard.writeText(notebookContents()).then(function () {
+          notebookStatus.textContent = "Carnet copié. Vous pouvez le partager avec les autres Nuitudiants.";
+        }).catch(function () {
+          notebookStatus.textContent = "Le navigateur a refusé la copie. Téléchargez le carnet pour le partager.";
+        });
+      });
+
+      downloadNotebookButton.addEventListener("click", function () {
+        var file = new Blob([notebookContents()], { type: "text/plain;charset=utf-8" });
+        var fileUrl = URL.createObjectURL(file);
+        var downloadLink = document.createElement("a");
+        downloadLink.href = fileUrl;
+        downloadLink.download = "carnet-musee-des-possibles.txt";
+        downloadLink.click();
+        window.setTimeout(function () {
+          URL.revokeObjectURL(fileUrl);
+        }, 1000);
+        notebookStatus.textContent = "Le téléchargement du carnet a été lancé. Vérifiez les téléchargements de votre navigateur pour le partager.";
+      });
+
+      document.getElementById("guided-mode").addEventListener("click", function () {
+        conservateur.setMode("guided");
+        renderConservateur(currentRoom);
+      });
+
+      document.getElementById("free-mode").addEventListener("click", function () {
+        conservateur.setMode("free");
+        renderConservateur(currentRoom);
+      });
+
+      document.getElementById("reset-memory").addEventListener("click", function () {
+        conservateur.reset();
+        showRoom(DEFAULT_ADDRESS, true);
+      });
+
+      var aboutDialog = document.getElementById("about-dialog");
+      document.getElementById("about-open").addEventListener("click", function () {
+        aboutDialog.showModal();
+      });
+      document.getElementById("about-close").addEventListener("click", function () {
+        aboutDialog.close();
+      });
+      aboutDialog.addEventListener("click", function (event) {
+        if (event.target === aboutDialog) {
+          aboutDialog.close();
+        }
+      });
+      aboutDialog.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          aboutDialog.close();
+          return;
+        }
+        if (event.key !== "Tab") {
+          return;
+        }
+
+        var candidates = aboutDialog.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        var focusable = Array.prototype.filter.call(candidates, function (element) {
+          return element.getClientRects().length > 0;
+        });
+        if (focusable.length === 0) {
+          event.preventDefault();
+          return;
+        }
+
+        var activeIndex = Array.prototype.indexOf.call(focusable, document.activeElement);
+        if (event.shiftKey && activeIndex <= 0) {
+          event.preventDefault();
+          focusable[focusable.length - 1].focus();
+        } else if (!event.shiftKey && (activeIndex === -1 || activeIndex === focusable.length - 1)) {
+          event.preventDefault();
+          focusable[0].focus();
+        }
+      });
+
+      function renderAboutSources() {
+        var sourceList = document.getElementById("about-sources");
+        var seenDomains = Object.create(null);
+        globalThis.MUSEE_DATA.forEach(function (item) {
+          if (!item.source) {
+            return;
+          }
+
+          var sourceUrl = new URL(item.source);
+          if (sourceUrl.protocol !== "http:" && sourceUrl.protocol !== "https:") {
+            throw new Error("URL de source non prise en charge : " + item.source);
+          }
+          var domain = sourceUrl.hostname.toLowerCase().replace(/^www\./, "");
+          if (Object.prototype.hasOwnProperty.call(seenDomains, domain)) {
+            return;
+          }
+          seenDomains[domain] = true;
+
+          var listItem = document.createElement("li");
+          var link = document.createElement("a");
+          link.href = item.source;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = domain;
+          listItem.appendChild(link);
+          sourceList.appendChild(listItem);
+        });
+      }
+
+      renderAboutSources();
+
+      renderCuratedRoute(activeRoute);
+      showRoom(roomAddress, false);
+      var today = new Date();
+      var todayString = today.getFullYear()
+        + "-" + ("0" + (today.getMonth() + 1)).slice(-2)
+        + "-" + ("0" + today.getDate()).slice(-2);
+      renderEphemeralExhibition(BabelEngine.getEphemeralExhibition(todayString));
+      renderCasinoOdds(estimateCasinoOdds(getCasinoCategories(getCasinoItems())));
+    })();
+  </script>
+</body>
+</html>
